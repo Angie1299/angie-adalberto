@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Angie y Adalberto <3</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Arial, sans-serif;
+    background-color: #e6ccff;
+    overflow: hidden;
+}
+
+.card {
+    text-align: center;
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    z-index: 1;
+}
+
+button {
+    padding: 10px 20px;
+    margin: 10px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.yes {
+    background-color: #ff4d6d;
+    color: white;
+}
+
+.no {
+    background-color: #aaa;
+    color: white;
+}
+
+.heart {
+    position: fixed;
+    pointer-events: none;
+    animation: caer linear forwards;
+}
+
+@keyframes caer {
+    to {
+        transform: translateY(110vh);
+        opacity: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h1>Amorcitooooo ❤️</h1>
+    <p>Síiii, quiero ser tu San Valentín. ¿Tú quieres ser mi San Valentín?</p>
+    <p>Te amoooooooo</p>
+
+    <button class="yes" onclick="respuesta()">Sí ❤️</button>
+    <button class="no" onmouseover="moverBoton(this)">No 🙈</button>
+</div>
+
+<script>
+function respuesta() {
+    alert(" Te amo mucho muchooooo mi Adalberto ❤️✨.");
+    lanzarCorazones(500);
+}
+
+function moverBoton(boton) {
+    boton.style.position = "fixed";
+
+    const maxX = window.innerWidth - boton.offsetWidth;
+    const maxY = window.innerHeight - boton.offsetHeight;
+
+    boton.style.left = Math.random() * maxX + "px";
+    boton.style.top = Math.random() * maxY + "px";
+}
+
+function lanzarCorazones(cantidad) {
+    for (let i = 0; i < cantidad; i++) {
+        setTimeout(() => {
+            const heart = document.createElement("div");
+            heart.className = "heart";
+            heart.innerText = "❤️";
+
+            heart.style.left = Math.random() * window.innerWidth + "px";
+            heart.style.top = "-20px";
+            heart.style.fontSize = (12 + Math.random() * 30) + "px";
+            heart.style.animationDuration = (2 + Math.random() * 3) + "s";
+
+            document.body.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 5000);
+        }, i * 5); 
+    }
+}
+</script>
+
+</body>
+</html>
